@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PneumaCore" />
+  <title>Kairéon PneumaCore v1.0</title>
+  <style>
+    /* ==========================================================================
+       KAIRÉON PNEUMACORE v1.0 — DESIGN SYSTEM (TRUE OLED BLACK, ZERO-GLARE)
+       ========================================================================== */
+    :root {
+      --bg: #000000;
+      --card: #0a0d12;
+      --card-elevated: #10151e;
+      --border: #1a2130;
+      --border-strong: #273247;
+      --text: #e6edf7;
+      --text-muted: #8b9bb4;
+      --text-dim: #56657d;
+
+      /* Semantic Accents */
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --cyan-glow: rgba(34, 211, 238, 0.35);
+
+      --amber: #f59e0b;
+      --copper: #ea580c;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-glow: rgba(245, 158, 11, 0.35);
+
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --indigo-glow: rgba(129, 140, 248, 0.35);
+
+      --emerald: #34d399;
+      --danger: #f43f5e;
+
+      --accent: var(--cyan);
+      --accent-soft: var(--cyan-soft);
+      --accent-glow: var(--cyan-glow);
+
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --nav-h: 68px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-top: calc(12px + var(--safe-top));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 24px);
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge-kaireon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .motto {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin: 14px 0 8px;
+    }
+
+    /* Segmented Controls / Pills */
+    .seg-bar {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+    .seg-btn.active {
+      background: var(--card-elevated);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+    .seg-btn.active[data-accent="cyan"] { color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(34,211,238,0.35); }
+    .seg-btn.active[data-accent="amber"] { color: var(--amber); box-shadow: inset 0 0 0 1px rgba(245,158,11,0.35); }
+    .seg-btn.active[data-accent="indigo"] { color: var(--indigo); box-shadow: inset 0 0 0 1px rgba(129,140,248,0.35); }
+
+    /* Chip Row */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Form Controls */
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(26, 33, 48, 0.65);
+    }
+    .row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .row-label {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .row-hint {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      display: block;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #05070a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+    .stepper button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card-elevated);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .stepper button:active { transform: scale(0.92); }
+    .stepper span {
+      min-width: 48px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      background: #05070a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #171e2b;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      background: #94a3b8;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider {
+      background: rgba(34, 211, 238, 0.25);
+      border-color: var(--cyan);
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+      background: var(--cyan);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0891b2, #22d3ee);
+      color: #021014;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.22);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: #160a02;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.22);
+    }
+    .btn-indigo {
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      color: #09081c;
+      box-shadow: 0 6px 20px rgba(129, 140, 248, 0.22);
+    }
+    .btn-ghost {
+      background: var(--card-elevated);
+      border-color: var(--border-strong);
+      color: var(--text);
+      padding: 11px 14px;
+      font-size: 13.5px;
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      padding: 11px 14px;
+      font-size: 13.5px;
+    }
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    .safety-note {
+      font-size: 12px;
+      color: #94a3b8;
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(5, 7, 10, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+    }
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .nav-item svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    .nav-item.active { color: var(--cyan); }
+
+    /* Views */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==========================================================================
+       ACTIVE SESSION OVERLAY (FULLSCREEN OLED)
+       ========================================================================== */
+    .session-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000000;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(14px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .session-overlay.active { display: flex; }
+
+    .session-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 5;
+    }
+    .session-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .session-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .wakelock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .wakelock-pill.on { color: var(--emerald); }
+    .wakelock-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .session-actions-top {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Center Stage */
+    .session-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      gap: 18px;
+    }
+    .session-stage.tap-zone {
+      cursor: pointer;
+    }
+
+    .orb-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+    }
+    .orb-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-soft);
+    }
+    .orb-core {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--accent), transparent 72%);
+      box-shadow: 0 0 60px var(--accent-glow), inset 0 0 30px var(--accent-soft);
+      opacity: 0.72;
+      transform: scale(0.75);
+      will-change: transform, opacity;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .orb-center-text {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .stage-timer {
+      font-size: 46px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+    }
+    .stage-phase {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .stage-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 300px;
+    }
+    .tap-hint {
+      font-size: 13px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      animation: pulseSoft 2s infinite;
+    }
+    @keyframes pulseSoft { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+
+    .session-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      z-index: 5;
+    }
+    .session-controls.wet-hands .ctrl-btn {
+      padding: 18px 10px;
+      font-size: 15px;
+      border-radius: 14px;
+    }
+    .ctrl-btn {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 14px 10px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       DRAWERS, MODALS & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(12px + var(--safe-bottom));
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 200;
+      background: var(--card-elevated);
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==========================================================================
+       KPI CARDS, CHARTS & LOGBOOK
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 110px;
+      padding-top: 16px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-track {
+      width: 100%;
+      max-width: 28px;
+      height: 76px;
+      background: #0d131d;
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .bar-fill-max {
+      width: 100%;
+      background: rgba(34, 211, 238, 0.32);
+      border-top: 2px solid var(--cyan);
+      border-radius: 4px 4px 0 0;
+    }
+    .bar-fill-avg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--cyan);
+      opacity: 0.85;
+    }
+    .bar-lbl { font-size: 10px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+    .log-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .log-type {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .log-time { font-size: 11.5px; color: var(--text-dim); }
+    .log-metrics { font-size: 13px; color: var(--text); margin-bottom: 6px; }
+    .log-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .tag-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: #111827;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .log-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(26,33,48,0.6);
+    }
+
+    .headphone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ritual-step-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #06090e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .text-cyan { color: var(--cyan); }
+    .text-amber { color: var(--amber); }
+    .text-indigo { color: var(--indigo); }
+    .text-emerald { color: var(--emerald); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="badge-kaireon">
+          <span class="badge-dot"></span>
+          EX-01 KAIRÉON · PNEUMACORE v1.0
+        </div>
+      </div>
+      <div class="motto">Habitar el instante. Explorar lo eterno</div>
+    </header>
+
+    <!-- ====================================================================
+         TAB 1: PRÁCTICA
+         ==================================================================== -->
+    <section id="tab-practica" class="tab-view active">
+      <div class="seg-bar" id="practice-seg">
+        <button class="seg-btn active" data-sub="wimhof" data-accent="cyan">Wim Hof</button>
+        <button class="seg-btn" data-sub="pacer" data-accent="cyan">Pacer</button>
+        <button class="seg-btn" data-sub="thermal" data-accent="amber">Térmica</button>
+        <button class="seg-btn" data-sub="meditation" data-accent="indigo">Meditación</button>
+      </div>
+
+      <!-- 1. WIM HOF / TUMMO -->
+      <div id="sub-wimhof" class="sub-view active">
+        <div class="safety-note">
+          ⚠️ Practica siempre sentado o acostado. Nunca en el agua ni conduciendo.
+        </div>
+        <div class="card">
+          <div class="card-title">Ciclo Wim Hof / Tummo <span class="text-cyan" style="font-size:12px;">Aliento</span></div>
+          <div class="card-sub">Respiración cíclica + retención abierta a ojos cerrados + recuperación.</div>
+
+          <div class="row">
+            <div><span class="row-label">Rondas</span></div>
+            <div class="stepper">
+              <button onclick="UI.step('whRounds', -1, 1, 10)">−</button>
+              <span id="val-whRounds">3</span>
+              <button onclick="UI.step('whRounds', 1, 1, 10)">+</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div><span class="row-label">Respiraciones por ronda</span></div>
+            <div class="stepper">
+              <button onclick="UI.step('whBreaths', -5, 15, 60)">−</button>
+              <span id="val-whBreaths">30</span>
+              <button onclick="UI.step('whBreaths', 5, 15, 60)">+</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div><span class="row-label">Cadencia</span></div>
+            <div class="chip-row" id="wh-pace-chips">
+              <button class="chip" data-pace="lenta">Lenta</button>
+              <button class="chip active" data-pace="media">Media</button>
+              <button class="chip" data-pace="rapida">Rápida</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div><span class="row-label">Recuperación (lleno)</span></div>
+            <div class="stepper">
+              <button onclick="UI.step('whRecovery', -5, 10, 30)">−</button>
+              <span id="val-whRecovery">15s</span>
+              <button onclick="UI.step('whRecovery', 5, 10, 30)">+</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <span class="row-label">Hito sonoro en retención</span>
+              <span class="row-hint">Pulso suave para noción de tiempo sin mirar</span>
+            </div>
+            <div class="chip-row" id="wh-milestone-chips">
+              <button class="chip" data-ms="0">Off</button>
+              <button class="chip active" data-ms="30">30s</button>
+              <button class="chip" data-ms="60">60s</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="UI.startWimHof()">Iniciar Wim Hof</button>
+      </div>
+
+      <!-- 2. PACER / PRANAYAMA -->
+      <div id="sub-pacer" class="sub-view">
+        <div class="card">
+          <div class="card-title">Pacer / Pranayama <span class="text-cyan" style="font-size:12px;">4 Fases</span></div>
+          <div class="card-sub">Respiración estructurada con guía visual OLED, sonora o háptica.</div>
+
+          <div class="chip-row mb-8" id="pacer-presets"></div>
+
+          <div id="pacer-custom-editor" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <div class="row">
+              <span class="row-label">Inhalar (s)</span>
+              <div class="stepper">
+                <button onclick="UI.stepCustomPacer('in', -0.5)">−</button>
+                <span id="val-cp-in">4.0</span>
+                <button onclick="UI.stepCustomPacer('in', 0.5)">+</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label">Retener lleno (s)</span>
+              <div class="stepper">
+                <button onclick="UI.stepCustomPacer('holdIn', -0.5)">−</button>
+                <span id="val-cp-holdIn">4.0</span>
+                <button onclick="UI.stepCustomPacer('holdIn', 0.5)">+</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label">Exhalar (s)</span>
+              <div class="stepper">
+                <button onclick="UI.stepCustomPacer('out', -0.5)">−</button>
+                <span id="val-cp-out">4.0</span>
+                <button onclick="UI.stepCustomPacer('out', 0.5)">+</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label">Retener vacío (s)</span>
+              <div class="stepper">
+                <button onclick="UI.stepCustomPacer('holdOut', -0.5)">−</button>
+                <span id="val-cp-holdOut">4.0</span>
+                <button onclick="UI.stepCustomPacer('holdOut', 0.5)">+</button>
+              </div>
+            </div>
+            <div class="grid-2 mt-8">
+              <input type="text" id="cp-name" placeholder="Nombre del preset..." />
+              <button class="btn btn-ghost" onclick="UI.saveCustomPacer()">Guardar Preset</button>
+            </div>
+          </div>
+
+          <div class="row mt-8">
+            <span class="row-label">Duración</span>
+            <div class="chip-row" id="pacer-dur-chips">
+              <button class="chip" data-dur="3">3m</button>
+              <button class="chip active" data-dur="5">5m</button>
+              <button class="chip" data-dur="10">10m</button>
+              <button class="chip" data-dur="15">15m</button>
+              <button class="chip" data-dur="20">20m</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="UI.startPacer()">Iniciar Respiración</button>
+      </div>
+
+      <!-- 3. CÁMARA TÉRMICA -->
+      <div id="sub-thermal" class="sub-view">
+        <div class="card">
+          <div class="card-title">Cámara Térmica <span class="text-amber" style="font-size:12px;">Frío · Calor</span></div>
+          <div class="card-sub">Controles extra grandes para manos mojadas y cuenta regresiva previa.</div>
+
+          <div class="seg-bar" id="thermal-mode-seg" style="margin-bottom:10px;">
+            <button class="seg-btn active" data-tmode="contraste" data-accent="amber">Contraste</button>
+            <button class="seg-btn" data-tmode="frio" data-accent="cyan">Solo Frío</button>
+            <button class="seg-btn" data-tmode="calor" data-accent="amber">Solo Calor</button>
+          </div>
+
+          <div id="thermal-contrast-opts">
+            <div class="row">
+              <span class="row-label">Ciclos</span>
+              <div class="stepper">
+                <button onclick="UI.step('thCycles', -1, 1, 6)">−</button>
+                <span id="val-thCycles">2</span>
+                <button onclick="UI.step('thCycles', 1, 1, 6)">+</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label">Orden</span>
+              <div class="chip-row" id="th-order-chips">
+                <button class="chip active" data-order="cold_first">Frío → Calor</button>
+                <button class="chip" data-order="heat_first">Calor → Frío</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label">Transición (min)</span>
+              <div class="stepper">
+                <button onclick="UI.step('thTrans', -0.5, 0, 5)">−</button>
+                <span id="val-thTrans">1.0m</span>
+                <button onclick="UI.step('thTrans', 0.5, 0, 5)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="thermal-cold-opts">
+            <div class="row">
+              <span class="row-label text-cyan">Frío · Duración (min)</span>
+              <div class="stepper">
+                <button onclick="UI.step('thColdMin', -0.5, 0.5, 15)">−</button>
+                <span id="val-thColdMin">3.0m</span>
+                <button onclick="UI.step('thColdMin', 0.5, 0.5, 15)">+</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label text-cyan">Frío · Temperatura (°C)</span>
+              <div class="stepper">
+                <button onclick="UI.step('thColdTemp', -1, 0, 20)">−</button>
+                <span id="val-thColdTemp">10°C</span>
+                <button onclick="UI.step('thColdTemp', 1, 0, 20)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="thermal-heat-opts">
+            <div class="row">
+              <span class="row-label text-amber">Calor · Duración (min)</span>
+              <div class="stepper">
+                <button onclick="UI.step('thHeatMin', -1, 1, 45)">−</button>
+                <span id="val-thHeatMin">15m</span>
+                <button onclick="UI.step('thHeatMin', 1, 1, 45)">+</button>
+              </div>
+            </div>
+            <div class="row">
+              <span class="row-label text-amber">Calor · Temperatura (°C)</span>
+              <div class="stepper">
+                <button onclick="UI.step('thHeatTemp', -5, 40, 110)">−</button>
+                <span id="val-thHeatTemp">65°C</span>
+                <button onclick="UI.step('thHeatTemp', 5, 40, 110)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <span class="row-label">Cuenta regresiva previa</span>
+              <span class="row-hint">Tiempo para dejar el celular a salvo</span>
+            </div>
+            <div class="chip-row" id="th-prep-chips">
+              <button class="chip" data-prep="0">0s</button>
+              <button class="chip" data-prep="10">10s</button>
+              <button class="chip active" data-prep="15">15s</button>
+              <button class="chip" data-prep="20">20s</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-amber" onclick="UI.startThermal()">Iniciar Cámara Térmica</button>
+      </div>
+
+      <!-- 4. MEDITACIÓN PURA -->
+      <div id="sub-meditation" class="sub-view">
+        <div class="card">
+          <div class="card-title">Meditación Pura <span class="text-indigo" style="font-size:12px;">Presencia</span></div>
+          <div class="card-sub">Silencio o binaurales con campanas sintetizadas y pantalla oscura.</div>
+
+          <div class="section-label" style="margin-top:4px;">Duración (minutos)</div>
+          <div class="chip-row mb-8" id="med-dur-chips">
+            <button class="chip" data-mdur="5">5m</button>
+            <button class="chip active" data-mdur="10">10m</button>
+            <button class="chip" data-mdur="15">15m</button>
+            <button class="chip" data-mdur="20">20m</button>
+            <button class="chip" data-mdur="30">30m</button>
+            <button class="chip" data-mdur="45">45m</button>
+          </div>
+          <div class="row">
+            <span class="row-label">Minutos personalizados</span>
+            <div class="stepper">
+              <button onclick="UI.step('medMin', -1, 1, 120)">−</button>
+              <span id="val-medMin">10m</span>
+              <button onclick="UI.step('medMin', 1, 1, 120)">+</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="row-label">Preparación (Warm-up)</span>
+            <div class="chip-row" id="med-prep-chips">
+              <button class="chip" data-mprep="5">5s</button>
+              <button class="chip active" data-mprep="10">10s</button>
+              <button class="chip" data-mprep="15">15s</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="row-label">Campanas de intervalo</span>
+            <select id="med-interval" style="width:auto;">
+              <option value="none">Ninguno</option>
+              <option value="5">Cada 5 min</option>
+              <option value="10">Cada 10 min</option>
+              <option value="half">Mitad de sesión</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-indigo" onclick="UI.startMeditation()">Iniciar Meditación</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: RITUALES (STACKS)
+         ==================================================================== -->
+    <section id="tab-rituales" class="tab-view">
+      <div class="card-sub" style="margin-bottom:12px;">
+        Secuencias encadenadas con transición automática por cuenco tibetano. Un toque y fluyes sin interrupciones.
+      </div>
+      <div id="rituals-list"></div>
+
+      <div class="card mt-12">
+        <div class="card-title">Constructor de Ritual</div>
+        <div class="card-sub">Combina módulos en orden y guárdalo para uso diario.</div>
+        <input type="text" id="rb-name" placeholder="Nombre del ritual (ej. Mañana Profunda)" class="mb-8" />
+        <div id="rb-steps-preview"></div>
+        <div class="grid-2 mt-8">
+          <select id="rb-step-type">
+            <option value="wimhof">Wim Hof (3r · 30 resp)</option>
+            <option value="pacer_coherencia">Coherencia (5m)</option>
+            <option value="pacer_478">Calma 4-7-8 (4m)</option>
+            <option value="pacer_box">Box Breathing (5m)</option>
+            <option value="thermal_contrast">Contraste (2 ciclos)</option>
+            <option value="meditation_10">Meditación (10m)</option>
+            <option value="meditation_15">Meditación (15m)</option>
+          </select>
+          <button class="btn btn-ghost" onclick="UI.addBuilderStep()">+ Añadir paso</button>
+        </div>
+        <button class="btn btn-primary mt-12" onclick="UI.saveCustomRitual()">Guardar Ritual</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: SONIDO & HÁPTICA
+         ==================================================================== -->
+    <section id="tab-sonido" class="tab-view">
+      <div class="card">
+        <div class="card-title">
+          Motor Sonoro Híbrido
+          <button class="btn btn-ghost btn-sm" id="btn-test-audio" onclick="UI.toggleTestAudio()">Probar Audio</button>
+        </div>
+        <div class="card-sub">100% sintetizado localmente con Web Audio API. Sin archivos externos ni voz.</div>
+
+        <div class="row">
+          <div>
+            <span class="row-label">Señales de Fase (Cuenco / Gong)</span>
+            <span class="row-hint">Inicio, cierre, transiciones e hitos</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="aud-cues" checked onchange="UI.syncAudioSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row" style="padding-top:2px;">
+          <span class="row-hint">Volumen Cuenco</span>
+          <input type="range" id="vol-cues" min="0" max="1" step="0.05" value="0.65" style="width:55%;" oninput="UI.syncAudioSettings()" />
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="row-label">Guía de Aliento (Audio)</span>
+            <span class="row-hint">Tono suave ascendente al inhalar, descendente al exhalar</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="aud-breath" checked onchange="UI.syncAudioSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row" style="padding-top:2px;">
+          <span class="row-hint">Volumen Guía</span>
+          <input type="range" id="vol-breath" min="0" max="1" step="0.05" value="0.35" style="width:55%;" oninput="UI.syncAudioSettings()" />
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="row-label">Vibración Háptica</span>
+            <span class="row-hint">Patrones táctiles en móviles compatibles</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="aud-haptics" checked onchange="UI.syncAudioSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Frecuencias Binaurales <span class="text-indigo" style="font-size:12px;">Estéreo Real</span></div>
+        <div class="headphone-badge">🎧 Audífonos requeridos para efecto binaural</div>
+        <div class="chip-row mb-8" id="binaural-chips">
+          <button class="chip active" data-bin="off">Off</button>
+          <button class="chip" data-bin="delta_2hz">Delta 2Hz</button>
+          <button class="chip" data-bin="theta_6hz">Theta 6Hz</button>
+          <button class="chip" data-bin="alpha_10hz">Alpha 10Hz</button>
+          <button class="chip" data-bin="gamma_40hz">Gamma 40Hz</button>
+        </div>
+        <div class="row">
+          <span class="row-hint">Volumen Binaural</span>
+          <input type="range" id="vol-binaural" min="0" max="0.6" step="0.02" value="0.22" style="width:55%;" oninput="UI.syncAudioSettings()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Fondo Ambiental</div>
+        <div class="chip-row mb-8" id="ambient-chips">
+          <button class="chip active" data-amb="off">Off</button>
+          <button class="chip" data-amb="brown">Ruido Café</button>
+          <button class="chip" data-amb="cabin">Cabina Kairéon</button>
+        </div>
+        <div class="row">
+          <span class="row-hint">Volumen Ambiente</span>
+          <input type="range" id="vol-ambient" min="0" max="0.6" step="0.02" value="0.25" style="width:55%;" oninput="UI.syncAudioSettings()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: BITÁCORA & PORTABILIDAD
+         ==================================================================== -->
+    <section id="tab-bitacora" class="tab-view">
+      <div class="seg-bar" id="log-period-seg">
+        <button class="seg-btn active" data-period="day" data-accent="cyan">Día</button>
+        <button class="seg-btn" data-period="week" data-accent="cyan">Semana</button>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="card" id="wh-chart-card" style="display:none;">
+        <div class="card-title">Evolución Wim Hof <span class="row-hint">Máx / Promedio</span></div>
+        <div class="bar-chart" id="wh-bar-chart"></div>
+      </div>
+
+      <div class="grid-2 mb-8">
+        <button class="btn btn-primary" style="padding:11px; font-size:13px;" onclick="UI.copyTacticalSummary()">Copiar Resumen Táctico</button>
+        <button class="btn btn-ghost" style="padding:11px; font-size:13px;" onclick="UI.exportJSON()">Exportar JSON</button>
+      </div>
+      <div class="mb-8">
+        <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;" onchange="UI.importJSON(event)" />
+        <button class="btn btn-ghost" style="padding:10px; font-size:12.5px;" onclick="document.getElementById('import-json-file').click()">Importar Respaldo JSON (fusión sin duplicados)</button>
+      </div>
+
+      <div class="section-label">Sesiones Registradas</div>
+      <div id="log-list"></div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="practica">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Práctica
+      </button>
+      <button class="nav-item" data-tab="rituales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Rituales
+      </button>
+      <button class="nav-item" data-tab="sonido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        Sonido
+      </button>
+      <button class="nav-item" data-tab="bitacora">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+        Bitácora
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====================================================================
+       ACTIVE SESSION OVERLAY
+       ==================================================================== -->
+  <div id="session-overlay" class="session-overlay">
+    <div class="session-topbar">
+      <div class="session-meta">
+        <div class="session-title" id="sess-title">WIM HOF</div>
+        <div class="wakelock-pill" id="wakelock-pill">
+          <span class="wakelock-dot"></span>
+          <span id="wakelock-text">Pantalla activa</span>
+        </div>
+      </div>
+      <div class="session-actions-top">
+        <button class="icon-btn" onclick="UI.openMixer()">🎛 Sonido</button>
+        <button class="icon-btn" onclick="SessionRunner.requestExit()">✕ Salir</button>
+      </div>
+    </div>
+
+    <div class="session-stage" id="session-stage" onclick="SessionRunner.onStageTap()">
+      <div class="stage-phase" id="stage-phase">PREPARACIÓN</div>
+      <div class="orb-wrap">
+        <div class="orb-ring"></div>
+        <div class="orb-core" id="orb-core"></div>
+        <div class="orb-center-text">
+          <div class="stage-timer" id="stage-timer">00:05</div>
+        </div>
+      </div>
+      <div class="stage-sub" id="stage-sub">Acomoda tu postura y cierra los ojos</div>
+      <div class="tap-hint" id="stage-tap-hint" style="display:none;">Toca cualquier zona para finalizar retención</div>
+    </div>
+
+    <div class="session-controls" id="session-controls">
+      <button class="ctrl-btn" id="btn-pause" onclick="SessionRunner.togglePause()">Pausar</button>
+      <button class="ctrl-btn" id="btn-skip" onclick="SessionRunner.skipPhase()">Saltar fase</button>
+      <button class="ctrl-btn primary" id="btn-finish" onclick="SessionRunner.requestFinishEarly()">Finalizar</button>
+    </div>
+  </div>
+
+  <!-- IN-SESSION QUICK MIXER DRAWER -->
+  <div id="mixer-modal" class="modal-backdrop" onclick="if(event.target===this) UI.closeModal('mixer-modal')">
+    <div class="modal-sheet">
+      <div class="card-title mb-8">Mezclador Rápido <button class="btn btn-ghost btn-sm" onclick="UI.closeModal('mixer-modal')">Listo</button></div>
+      <div class="row">
+        <span class="row-label">Cuenco / Señales</span>
+        <label class="switch"><input type="checkbox" id="mx-cues" onchange="UI.syncFromMixer()" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <span class="row-label">Guía de Aliento</span>
+        <label class="switch"><input type="checkbox" id="mx-breath" onchange="UI.syncFromMixer()" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <span class="row-label">Binaural</span>
+        <select id="mx-binaural" style="width:auto;" onchange="UI.syncFromMixer()">
+          <option value="off">Off</option>
+          <option value="delta_2hz">Delta 2Hz</option>
+          <option value="theta_6hz">Theta 6Hz</option>
+          <option value="alpha_10hz">Alpha 10Hz</option>
+          <option value="gamma_40hz">Gamma 40Hz</option>
+        </select>
+      </div>
+      <div class="row">
+        <span class="row-label">Ambiente</span>
+        <select id="mx-ambient" style="width:auto;" onchange="UI.syncFromMixer()">
+          <option value="off">Off</option>
+          <option value="brown">Ruido Café</option>
+          <option value="cabin">Cabina Kairéon</option>
+        </select>
+      </div>
+      <div class="row">
+        <span class="row-label">Vibración</span>
+        <label class="switch"><input type="checkbox" id="mx-haptics" onchange="UI.syncFromMixer()" /><span class="slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST-SESSION SUMMARY & TAGGING MODAL -->
+  <div id="post-session-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="card-title">Sesión Guardada <span class="text-emerald" style="font-size:12px;">✓ Auto-guardado</span></div>
+      <div id="post-session-metrics" class="card-sub" style="margin-top:6px;"></div>
+
+      <div class="section-label">Etiquetas rápidas (opcional)</div>
+      <div class="chip-row mb-8" id="post-tags"></div>
+
+      <div class="section-label">Nota breve (opcional)</div>
+      <textarea id="post-note" rows="2" placeholder="Sensaciones, foco, temperatura real..."></textarea>
+
+      <button class="btn btn-primary mt-12" onclick="UI.savePostSessionMeta()">Guardar y Cerrar</button>
+    </div>
+  </div>
+
+  <!-- EDIT SESSION MODAL -->
+  <div id="edit-session-modal" class="modal-backdrop" onclick="if(event.target===this) UI.closeModal('edit-session-modal')">
+    <div class="modal-sheet">
+      <div class="card-title mb-8">Editar Sesión</div>
+      <div class="section-label">Etiquetas</div>
+      <div class="chip-row mb-8" id="edit-tags"></div>
+      <div class="section-label">Nota</div>
+      <textarea id="edit-note" rows="3"></textarea>
+      <div class="grid-2 mt-12">
+        <button class="btn btn-ghost" onclick="UI.closeModal('edit-session-modal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="UI.saveEditSession()">Actualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRM MODAL (NO NATIVE confirm/alert) -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="card-title" id="confirm-title">Confirmar</div>
+      <div class="card-sub" id="confirm-msg" style="margin-top:6px;"></div>
+      <div class="grid-2 mt-12">
+        <button class="btn btn-ghost" id="confirm-cancel">Cancelar</button>
+        <button class="btn btn-danger" id="confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. UTILITIES (STRICT LOCAL DATES, HASHING, CLIPBOARD, TOAST, CONFIRM)
+       ========================================================================== */
+    const Utils = {
+      // Strict local YYYY-MM-DD (never UTC slicing)
+      localDateStr(d = new Date()) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      },
+      localISO(d = new Date()) {
+        const off = -d.getTimezoneOffset();
+        const sign = off >= 0 ? '+' : '-';
+        const pad = n => String(Math.floor(Math.abs(n))).padStart(2, '0');
+        return `${this.localDateStr(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(off / 60)}:${pad(off % 60)}`;
+      },
+      fmtTime(sec) {
+        const s = Math.max(0, Math.round(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      },
+      fmtMin(sec) {
+        const m = Math.round(sec / 60);
+        if (m < 60) return `${m}m`;
+        return `${Math.floor(m / 60)}h ${m % 60}m`;
+      },
+      uid() {
+        return `pc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      },
+      // Deterministic content hash for JSON deduplication
+      makeHash(session) {
+        const base = JSON.stringify({
+          date: session.date,
+          startedAt: session.startedAt,
+          type: session.type,
+          durationSec: session.durationSec,
+          metrics: session.metrics
+        });
+        let h = 2166136261;
+        for (let i = 0; i < base.length; i++) {
+          h ^= base.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return `${session.type}-${session.date}-${(h >>> 0).toString(36)}`;
+      },
+      toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      },
+      copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => this.toast('Copiado al portapapeles')).catch(() => this._fallbackCopy(text));
+        } else {
+          this._fallbackCopy(text);
+        }
+      },
+      _fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          this.toast('Copiado al portapapeles');
+        } catch (e) {
+          this.toast('No se pudo copiar');
+        }
+        document.body.removeChild(ta);
+      },
+      confirm(title, msg, okText = 'Confirmar', okClass = 'btn-danger') {
+        return new Promise(resolve => {
+          const modal = document.getElementById('confirm-modal');
+          document.getElementById('confirm-title').textContent = title;
+          document.getElementById('confirm-msg').textContent = msg;
+          const okBtn = document.getElementById('confirm-ok');
+          const cancelBtn = document.getElementById('confirm-cancel');
+          okBtn.textContent = okText;
+          okBtn.className = `btn ${okClass}`;
+          modal.classList.add('active');
+          const cleanup = (val) => {
+            modal.classList.remove('active');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(val);
+          };
+          okBtn.onclick = () => cleanup(true);
+          cancelBtn.onclick = () => cleanup(false);
+        });
+      }
+    };
+
+    /* ==========================================================================
+       2. PERSISTENCE STORE (localStorage + SCHEMA v1.0)
+       ========================================================================== */
+    const Store = {
+      KEYS: {
+        SESSIONS: 'pneumacore_sessions_v1',
+        PACERS: 'pneumacore_custom_pacers_v1',
+        RITUALS: 'pneumacore_custom_rituals_v1',
+        AUDIO: 'pneumacore_audio_v1'
+      },
+      getSessions() {
+        try { return JSON.parse(localStorage.getItem(this.KEYS.SESSIONS)) || []; } catch { return []; }
+      },
+      saveSessions(list) {
+        localStorage.setItem(this.KEYS.SESSIONS, JSON.stringify(list));
+      },
+      addSession(session) {
+        const list = this.getSessions();
+        session.id = session.id || Utils.uid();
+        session.hash = session.hash || Utils.makeHash(session);
+        list.unshift(session);
+        this.saveSessions(list);
+        return session;
+      },
+      updateSession(id, patch) {
+        const list = this.getSessions();
+        const idx = list.findIndex(s => s.id === id);
+        if (idx >= 0) {
+          list[idx] = { ...list[idx], ...patch };
+          this.saveSessions(list);
+        }
+      },
+      deleteSession(id) {
+        const list = this.getSessions().filter(s => s.id !== id);
+        this.saveSessions(list);
+      },
+      getCustomPacers() {
+        try { return JSON.parse(localStorage.getItem(this.KEYS.PACERS)) || []; } catch { return []; }
+      },
+      saveCustomPacers(list) {
+        localStorage.setItem(this.KEYS.PACERS, JSON.stringify(list));
+      },
+      getCustomRituals() {
+        try { return JSON.parse(localStorage.getItem(this.KEYS.RITUALS)) || []; } catch { return []; }
+      },
+      saveCustomRituals(list) {
+        localStorage.setItem(this.KEYS.RITUALS, JSON.stringify(list));
+      },
+      getAudioSettings() {
+        const def = { cues: true, cuesVol: 0.65, breath: true, breathVol: 0.35, haptics: true, binaural: 'off', binauralVol: 0.22, ambient: 'off', ambientVol: 0.25 };
+        try { return { ...def, ...(JSON.parse(localStorage.getItem(this.KEYS.AUDIO)) || {}) }; } catch { return def; }
+      },
+      saveAudioSettings(cfg) {
+        localStorage.setItem(this.KEYS.AUDIO, JSON.stringify(cfg));
+      }
+    };
+
+    /* ==========================================================================
+       3. HYBRID WEB AUDIO ENGINE & HAPTICS (100% SYNTHESIZED, CLICK-FREE)
+       ========================================================================== */
+    const AudioEngine = {
+      ctx: null,
+      binNodes: null,
+      ambNodes: null,
+      breathOsc: null,
+      breathGain: null,
+      settings: Store.getAudioSettings(),
+      isRunningBg: false,
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        return this.ctx;
+      },
+
+      // Synthesized Tibetan Bowl / Gong (layered harmonics 1x, 2.76x, 5.4x)
+      playBowl(baseFreq = 216, duration = 3.2) {
+        if (!this.settings.cues) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(this.settings.cuesVol * 0.45, now + 0.06);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        master.connect(ctx.destination);
+
+        const ratios = [1, 2.76, 5.4];
+        const weights = [0.65, 0.25, 0.1];
+        ratios.forEach((r, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq * r, now);
+          g.gain.setValueAtTime(weights[i], now);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(now);
+          osc.stop(now + duration + 0.08);
+        });
+      },
+
+      // Subtle retention milestone chime
+      playMilestone() {
+        if (!this.settings.cues) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(this.settings.cuesVol * 0.22, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      },
+
+      // Gentle breath audio cue (rising on inhale, falling on exhale)
+      playBreathCue(direction, durSec) {
+        if (!this.settings.breath) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dur = Math.max(0.4, durSec);
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = 'triangle';
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(direction === 'in' ? 340 : 260, now);
+
+        const fStart = direction === 'in' ? 140 : 215;
+        const fEnd = direction === 'in' ? 220 : 135;
+        osc.frequency.setValueAtTime(fStart, now);
+        osc.frequency.linearRampToValueAtTime(fEnd, now + dur);
+
+        const peak = this.settings.breathVol * 0.22;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(peak, now + Math.min(0.15, dur * 0.25));
+        g.gain.setValueAtTime(peak * 0.85, now + Math.max(0.16, dur - 0.14));
+        g.gain.linearRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      },
+
+      // Start/Update Binaurals & Ambient Background
+      startBackground() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        this.isRunningBg = true;
+        this._syncBinaural();
+        this._syncAmbient();
+      },
+
+      stopBackground() {
+        this.isRunningBg = false;
+        this._stopBinaural();
+        this._stopAmbient();
+      },
+
+      updateLive() {
+        if (this.isRunningBg) {
+          this._syncBinaural();
+          this._syncAmbient();
+        }
+      },
+
+      _syncBinaural() {
+        const mode = this.settings.binaural;
+        if (mode === 'off') { this._stopBinaural(); return; }
+        const freqs = {
+          delta_2hz: [160, 162],
+          theta_6hz: [174, 180],
+          alpha_10hz: [180, 190],
+          gamma_40hz: [200, 240]
+        }[mode];
+        if (!freqs) return;
+
+        const ctx = this.ensureCtx();
+        const now = ctx.currentTime;
+        if (this.binNodes && this.binNodes.mode === mode) {
+          this.binNodes.gain.gain.linearRampToValueAtTime(this.settings.binauralVol * 0.35, now + 0.1);
+          return;
+        }
+        this._stopBinaural();
+
+        const oscL = ctx.createOscillator();
+        const oscR = ctx.createOscillator();
+        const panL = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        const panR = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        const gain = ctx.createGain();
+
+        oscL.type = 'sine'; oscR.type = 'sine';
+        oscL.frequency.setValueAtTime(freqs[0], now);
+        oscR.frequency.setValueAtTime(freqs[1], now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(this.settings.binauralVol * 0.35, now + 0.15);
+
+        if (panL && panR) {
+          panL.pan.setValueAtTime(-1, now);
+          panR.pan.setValueAtTime(1, now);
+          oscL.connect(panL); panL.connect(gain);
+          oscR.connect(panR); panR.connect(gain);
+        } else {
+          oscL.connect(gain); oscR.connect(gain);
+        }
+        gain.connect(ctx.destination);
+        oscL.start(now); oscR.start(now);
+        this.binNodes = { oscL, oscR, gain, mode };
+      },
+
+      _stopBinaural() {
+        if (!this.binNodes || !this.ctx) return;
+        const { oscL, oscR, gain } = this.binNodes;
+        const now = this.ctx.currentTime;
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(gain.gain.value, now);
+          gain.gain.linearRampToValueAtTime(0.0001, now + 0.12);
+          oscL.stop(now + 0.15);
+          oscR.stop(now + 0.15);
+        } catch {}
+        this.binNodes = null;
+      },
+
+      _syncAmbient() {
+        const mode = this.settings.ambient;
+        if (mode === 'off') { this._stopAmbient(); return; }
+        const ctx = this.ensureCtx();
+        const now = ctx.currentTime;
+
+        if (this.ambNodes && this.ambNodes.mode === mode) {
+          this.ambNodes.gain.gain.linearRampToValueAtTime(this.settings.ambientVol * 0.4, now + 0.1);
+          return;
+        }
+        this._stopAmbient();
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(this.settings.ambientVol * 0.4, now + 0.15);
+        gain.connect(ctx.destination);
+
+        if (mode === 'brown') {
+          const bufferSize = ctx.sampleRate * 3;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = data[i];
+            data[i] *= 3.2;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(280, now);
+          src.connect(filter);
+          filter.connect(gain);
+          src.start(now);
+          this.ambNodes = { stopList: [src], gain, mode };
+        } else if (mode === 'cabin') {
+          // Deep space harmonic drone
+          const o1 = ctx.createOscillator();
+          const o2 = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          o1.type = 'sine'; o1.frequency.setValueAtTime(68, now);
+          o2.type = 'triangle'; o2.frequency.setValueAtTime(102, now);
+          lfo.type = 'sine'; lfo.frequency.setValueAtTime(0.12, now);
+          lfoGain.gain.setValueAtTime(6, now);
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(160, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          o1.connect(filter); o2.connect(filter);
+          filter.connect(gain);
+          o1.start(now); o2.start(now); lfo.start(now);
+          this.ambNodes = { stopList: [o1, o2, lfo], gain, mode };
+        }
+      },
+
+      _stopAmbient() {
+        if (!this.ambNodes || !this.ctx) return;
+        const { stopList, gain } = this.ambNodes;
+        const now = this.ctx.currentTime;
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(gain.gain.value, now);
+          gain.gain.linearRampToValueAtTime(0.0001, now + 0.12);
+          stopList.forEach(n => n.stop(now + 0.15));
+        } catch {}
+        this.ambNodes = null;
+      },
+
+      vibrate(pattern) {
+        if (!this.settings.haptics) return;
+        if (navigator.vibrate) {
+          try { navigator.vibrate(pattern); } catch {}
+        }
+      }
+    };
+
+    /* ==========================================================================
+       4. SCREEN WAKE LOCK MANAGER
+       ========================================================================== */
+    const WakeLock = {
+      sentinel: null,
+      wanted: false,
+      async acquire() {
+        this.wanted = true;
+        if (!('wakeLock' in navigator)) {
+          this._render(false, 'No soportado');
+          return;
+        }
+        try {
+          this.sentinel = await navigator.wakeLock.request('screen');
+          this._render(true, 'Pantalla activa');
+          this.sentinel.addEventListener('release', () => {
+            if (!this.wanted) this._render(false, 'Inactivo');
+          });
+        } catch {
+          this._render(false, 'Wake Lock inactivo');
+        }
+      },
+      async release() {
+        this.wanted = false;
+        if (this.sentinel) {
+          try { await this.sentinel.release(); } catch {}
+          this.sentinel = null;
+        }
+        this._render(false, 'Inactivo');
+      },
+      _render(on, text) {
+        const pill = document.getElementById('wakelock-pill');
+        const txt = document.getElementById('wakelock-text');
+        if (!pill || !txt) return;
+        pill.classList.toggle('on', on);
+        txt.textContent = text;
+      }
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && WakeLock.wanted) {
+        WakeLock.acquire();
+      }
+    });
+
+    /* ==========================================================================
+       5. SESSION RUNNER (Date.now() DELTA ENGINE FOR ALL MODULES + RITUALS)
+       ========================================================================== */
+    const SessionRunner = {
+      active: false,
+      paused: false,
+      pauseStartedAt: 0,
+      rafId: null,
+      startedAtISO: null,
+      sessionStartMs: 0,
+      totalPausedMs: 0,
+
+      // Queue of blocks (single module = 1 block; ritual = N blocks)
+      isRitual: false,
+      ritualName: '',
+      blocks: [],
+      blockIdx: 0,
+
+      // Block state
+      state: {},
+      collectedMetrics: [],
+      medShowElapsed: false,
+
+      startSingle(block) {
+        this.isRitual = false;
+        this.ritualName = '';
+        this.blocks = [block];
+        this._boot();
+      },
+
+      startRitual(ritual) {
+        this.isRitual = true;
+        this.ritualName = ritual.name;
+        this.blocks = ritual.steps.map(s => ({ ...s }));
+        if (ritual.suggestBinaural && AudioEngine.settings.binaural === 'off') {
+          AudioEngine.settings.binaural = ritual.suggestBinaural;
+          Store.saveAudioSettings(AudioEngine.settings);
+          UI.renderAudioTab();
+        }
+        this._boot();
+      },
+
+      _boot() {
+        AudioEngine.ensureCtx();
+        AudioEngine.startBackground();
+        WakeLock.acquire();
+
+        this.active = true;
+        this.paused = false;
+        this.blockIdx = 0;
+        this.collectedMetrics = [];
+        this.startedAtISO = Utils.localISO();
+        this.sessionStartMs = Date.now();
+        this.totalPausedMs = 0;
+
+        document.getElementById('session-overlay').classList.add('active');
+        document.getElementById('btn-pause').textContent = 'Pausar';
+        this._initBlock(0);
+        this._loop();
+      },
+
+      _setAccent(colorName) {
+        const root = document.documentElement;
+        const map = {
+          cyan: ['var(--cyan)', 'var(--cyan-soft)', 'var(--cyan-glow)'],
+          amber: ['var(--amber)', 'var(--amber-soft)', 'var(--amber-glow)'],
+          indigo: ['var(--indigo)', 'var(--indigo-soft)', 'var(--indigo-glow)']
+        }[colorName] || ['var(--cyan)', 'var(--cyan-soft)', 'var(--cyan-glow)'];
+        root.style.setProperty('--accent', map[0]);
+        root.style.setProperty('--accent-soft', map[1]);
+        root.style.setProperty('--accent-glow', map[2]);
+      },
+
+      _initBlock(idx) {
+        const b = this.blocks[idx];
+        const now = Date.now();
+        const titlePrefix = this.isRitual ? `${this.ritualName} (${idx + 1}/${this.blocks.length}) · ` : '';
+        const controls = document.getElementById('session-controls');
+        const stage = document.getElementById('session-stage');
+        const tapHint = document.getElementById('stage-tap-hint');
+        controls.classList.remove('wet-hands');
+        stage.classList.remove('tap-zone');
+        tapHint.style.display = 'none';
+
+        if (b.type === 'wimhof') {
+          this._setAccent('cyan');
+          document.getElementById('sess-title').textContent = titlePrefix + 'WIM HOF';
+          const paceSec = { lenta: 3.6, media: 2.6, rapida: 1.9 }[b.pace] || 2.6;
+          this.state = {
+            kind: 'wimhof',
+            phase: 'warmup', // warmup -> breath -> retention -> recovery
+            phaseStart: now,
+            round: 1,
+            totalRounds: b.rounds,
+            breathsPerRound: b.breaths,
+            paceSec,
+            recoverySec: b.recoverySec,
+            milestoneSec: b.milestoneSec,
+            lastBreathIdx: -1,
+            lastBreathDir: '',
+            lastMilestoneIdx: 0,
+            retentionsSec: []
+          };
+          AudioEngine.playBowl(216, 2.5);
+        } else if (b.type === 'pacer') {
+          this._setAccent('cyan');
+          document.getElementById('sess-title').textContent = titlePrefix + b.name.toUpperCase();
+          this.state = {
+            kind: 'pacer',
+            phase: 'warmup',
+            phaseStart: now,
+            blockStart: now + 5000,
+            durationSec: b.durationMin * 60,
+            pattern: b.pattern, // array of { label, sec, dir: 'in'|'holdIn'|'out'|'holdOut' }
+            lastStepKey: '',
+            cycles: 0
+          };
+          AudioEngine.playBowl(216, 2.5);
+        } else if (b.type === 'thermal') {
+          controls.classList.add('wet-hands');
+          document.getElementById('sess-title').textContent = titlePrefix + 'CÁMARA TÉRMICA';
+          // Build thermal timeline
+          const timeline = [];
+          if (b.prepSec > 0) timeline.push({ label: 'PREPARACIÓN', mode: 'prep', sec: b.prepSec, temp: null, color: 'cyan' });
+          if (b.mode === 'frio') {
+            timeline.push({ label: `FRÍO · ${b.coldTemp}°C`, mode: 'cold', sec: b.coldMin * 60, temp: b.coldTemp, color: 'cyan' });
+          } else if (b.mode === 'calor') {
+            timeline.push({ label: `CALOR · ${b.heatTemp}°C`, mode: 'heat', sec: b.heatMin * 60, temp: b.heatTemp, color: 'amber' });
+          } else {
+            for (let c = 1; c <= b.cycles; c++) {
+              const first = b.order === 'cold_first'
+                ? { label: `CICLO ${c}/${b.cycles} · FRÍO (${b.coldTemp}°C)`, mode: 'cold', sec: b.coldMin * 60, temp: b.coldTemp, color: 'cyan' }
+                : { label: `CICLO ${c}/${b.cycles} · CALOR (${b.heatTemp}°C)`, mode: 'heat', sec: b.heatMin * 60, temp: b.heatTemp, color: 'amber' };
+              const second = b.order === 'cold_first'
+                ? { label: `CICLO ${c}/${b.cycles} · CALOR (${b.heatTemp}°C)`, mode: 'heat', sec: b.heatMin * 60, temp: b.heatTemp, color: 'amber' }
+                : { label: `CICLO ${c}/${b.cycles} · FRÍO (${b.coldTemp}°C)`, mode: 'cold', sec: b.coldMin * 60, temp: b.coldTemp, color: 'cyan' };
+              timeline.push(first);
+              if (b.transMin > 0) timeline.push({ label: 'TRANSICIÓN', mode: 'trans', sec: b.transMin * 60, temp: null, color: 'indigo' });
+              timeline.push(second);
+              if (c < b.cycles && b.transMin > 0) timeline.push({ label: 'TRANSICIÓN', mode: 'trans', sec: b.transMin * 60, temp: null, color: 'indigo' });
+            }
+          }
+          this.state = {
+            kind: 'thermal',
+            timeline,
+            tIdx: 0,
+            phaseStart: now,
+            warned10: false,
+            coldSecDone: 0,
+            heatSecDone: 0
+          };
+          this._setAccent(timeline[0].color);
+          AudioEngine.playBowl(216, 2.2);
+        } else if (b.type === 'meditation') {
+          this._setAccent('indigo');
+          document.getElementById('sess-title').textContent = titlePrefix + 'MEDITACIÓN';
+          this.medShowElapsed = false;
+          stage.classList.add('tap-zone');
+          this.state = {
+            kind: 'meditation',
+            phase: 'warmup',
+            phaseStart: now,
+            prepSec: b.prepSec || 10,
+            durationSec: b.durationMin * 60,
+            intervalMode: b.interval || 'none',
+            lastBellMark: 0
+          };
+          AudioEngine.playBowl(196, 3.0);
+        }
+      },
+
+      _loop() {
+        if (!this.active) return;
+        if (!this.paused) {
+          this._tick(Date.now());
+        }
+        this.rafId = requestAnimationFrame(() => this._loop());
+      },
+
+      _tick(now) {
+        const s = this.state;
+        const orb = document.getElementById('orb-core');
+        const timerEl = document.getElementById('stage-timer');
+        const phaseEl = document.getElementById('stage-phase');
+        const subEl = document.getElementById('stage-sub');
+        const tapHint = document.getElementById('stage-tap-hint');
+        const stage = document.getElementById('session-stage');
+
+        // ---- WIM HOF ----
+        if (s.kind === 'wimhof') {
+          const elapsed = (now - s.phaseStart) / 1000;
+          if (s.phase === 'warmup') {
+            const rem = 5 - elapsed;
+            phaseEl.textContent = `RONDA ${s.round}/${s.totalRounds} · PREPARACIÓN`;
+            timerEl.textContent = Utils.fmtTime(Math.ceil(rem));
+            subEl.textContent = 'Acomoda tu postura y cierra los ojos';
+            orb.style.transform = `scale(${0.7 + 0.08 * Math.sin(elapsed * 2)})`;
+            if (rem <= 0) {
+              s.phase = 'breath';
+              s.phaseStart = now;
+              s.lastBreathIdx = -1;
+              s.lastBreathDir = '';
+              AudioEngine.vibrate(40);
+            }
+          } else if (s.phase === 'breath') {
+            const totalBreathTime = s.breathsPerRound * s.paceSec;
+            if (elapsed >= totalBreathTime) {
+              // Enter Open Retention
+              s.phase = 'retention';
+              s.phaseStart = now;
+              s.lastMilestoneIdx = 0;
+              stage.classList.add('tap-zone');
+              tapHint.style.display = 'inline-block';
+              AudioEngine.playBowl(216, 2.8);
+              AudioEngine.vibrate([80, 60, 80]);
+              return;
+            }
+            const bIdx = Math.floor(elapsed / s.paceSec) + 1;
+            const inCycle = (elapsed % s.paceSec) / s.paceSec;
+            const isInhale = inCycle < 0.52;
+            const dir = isInhale ? 'in' : 'out';
+            if (dir !== s.lastBreathDir || bIdx !== s.lastBreathIdx) {
+              s.lastBreathDir = dir;
+              s.lastBreathIdx = bIdx;
+              AudioEngine.playBreathCue(dir, s.paceSec * 0.48);
+              AudioEngine.vibrate(isInhale ? 20 : 12);
+            }
+            const prog = isInhale ? (inCycle / 0.52) : (1 - (inCycle - 0.52) / 0.48);
+            orb.style.transform = `scale(${0.55 + prog * 0.6})`;
+            phaseEl.textContent = isInhale ? 'INHALA PROFUNDO' : 'SUELTA EL AIRE';
+            timerEl.textContent = `${bIdx}/${s.breathsPerRound}`;
+            subEl.textContent = `Ronda ${s.round} de ${s.totalRounds}`;
+          } else if (s.phase === 'retention') {
+            phaseEl.textContent = `RONDA ${s.round}/${s.totalRounds} · RETENCIÓN`;
+            timerEl.textContent = Utils.fmtTime(Math.floor(elapsed));
+            subEl.textContent = elapsed < 1.5 ? 'Suelta el aire y mantén en vacío...' : 'Mantén en vacío. Relaja el cuerpo.';
+            orb.style.transform = `scale(${0.52 + 0.03 * Math.sin(elapsed * 1.2)})`;
+            if (s.milestoneSec > 0) {
+              const mIdx = Math.floor(elapsed / s.milestoneSec);
+              if (mIdx > s.lastMilestoneIdx && mIdx > 0) {
+                s.lastMilestoneIdx = mIdx;
+                AudioEngine.playMilestone();
+                AudioEngine.vibrate(35);
+              }
+            }
+          } else if (s.phase === 'recovery') {
+            const rem = s.recoverySec - elapsed;
+            phaseEl.textContent = 'INHALA Y RETIENE LLENO';
+            timerEl.textContent = Utils.fmtTime(Math.ceil(rem));
+            subEl.textContent = `Recuperación · Ronda ${s.round} de ${s.totalRounds}`;
+            orb.style.transform = `scale(1.12)`;
+            if (rem <= 0) {
+              AudioEngine.playBowl(256, 2.2);
+              AudioEngine.vibrate([50, 50, 50]);
+              if (s.round < s.totalRounds) {
+                s.round++;
+                s.phase = 'breath';
+                s.phaseStart = now;
+                s.lastBreathIdx = -1;
+                s.lastBreathDir = '';
+              } else {
+                this._completeBlock();
+              }
+            }
+          }
+        }
+
+        // ---- PACER / PRANAYAMA ----
+        else if (s.kind === 'pacer') {
+          if (s.phase === 'warmup') {
+            const rem = 5 - (now - s.phaseStart) / 1000;
+            phaseEl.textContent = 'PREPARACIÓN';
+            timerEl.textContent = Utils.fmtTime(Math.ceil(rem));
+            subEl.textContent = 'Iniciando patrón respiratorio...';
+            orb.style.transform = 'scale(0.7)';
+            if (rem <= 0) {
+              s.phase = 'run';
+              s.blockStart = now;
+              AudioEngine.vibrate(40);
+            }
+            return;
+          }
+          const totalElapsed = (now - s.blockStart) / 1000;
+          const remTotal = s.durationSec - totalElapsed;
+          if (remTotal <= 0) {
+            this._completeBlock();
+            return;
+          }
+          const cycleDur = s.pattern.reduce((a, p) => a + p.sec, 0);
+          s.cycles = Math.floor(totalElapsed / cycleDur);
+          let pos = totalElapsed % cycleDur;
+          let cur = s.pattern[0];
+          let stepIdx = 0;
+          for (let i = 0; i < s.pattern.length; i++) {
+            if (pos <= s.pattern[i].sec) { cur = s.pattern[i]; stepIdx = i; break; }
+            pos -= s.pattern[i].sec;
+          }
+          const stepKey = `${s.cycles}_${stepIdx}`;
+          if (stepKey !== s.lastStepKey) {
+            s.lastStepKey = stepKey;
+            if (cur.dir === 'in' || cur.dir === 'in2') { AudioEngine.playBreathCue('in', cur.sec); AudioEngine.vibrate(25); }
+            else if (cur.dir === 'out') { AudioEngine.playBreathCue('out', cur.sec); AudioEngine.vibrate(18); }
+            else { AudioEngine.vibrate(12); }
+          }
+          const frac = cur.sec > 0 ? Math.min(1, pos / cur.sec) : 1;
+          let scale = 0.7;
+          if (cur.dir === 'in') scale = 0.55 + frac * 0.45;
+          else if (cur.dir === 'in2') scale = 1.0 + frac * 0.18;
+          else if (cur.dir === 'holdIn') scale = 1.05;
+          else if (cur.dir === 'out') scale = 1.05 - frac * 0.5;
+          else if (cur.dir === 'holdOut') scale = 0.55;
+
+          orb.style.transform = `scale(${scale})`;
+          phaseEl.textContent = cur.label;
+          timerEl.textContent = Utils.fmtTime(Math.ceil(remTotal));
+          subEl.textContent = `Fase: ${(cur.sec - pos).toFixed(1)}s · Ciclo ${s.cycles + 1}`;
+        }
+
+        // ---- CÁMARA TÉRMICA ----
+        else if (s.kind === 'thermal') {
+          const item = s.timeline[s.tIdx];
+          const elapsed = (now - s.phaseStart) / 1000;
+          const rem = item.sec - elapsed;
+          phaseEl.textContent = item.label;
+          timerEl.textContent = Utils.fmtTime(Math.ceil(rem));
+          subEl.textContent = item.mode === 'prep' ? 'Deja el celular en un lugar seguro' : `Paso ${s.tIdx + 1} de ${s.timeline.length}`;
+          orb.style.transform = `scale(${0.78 + 0.05 * Math.sin(elapsed * 1.5)})`;
+
+          if (rem <= 10 && rem > 9 && !s.warned10 && item.sec > 15) {
+            s.warned10 = true;
+            AudioEngine.playMilestone();
+            AudioEngine.vibrate([40, 40, 40]);
+          }
+          if (rem <= 0) {
+            if (item.mode === 'cold') s.coldSecDone += item.sec;
+            if (item.mode === 'heat') s.heatSecDone += item.sec;
+            AudioEngine.playBowl(item.mode === 'cold' ? 256 : 196, 2.6);
+            AudioEngine.vibrate([100, 60, 100]);
+            if (s.tIdx + 1 < s.timeline.length) {
+              s.tIdx++;
+              s.phaseStart = now;
+              s.warned10 = false;
+              this._setAccent(s.timeline[s.tIdx].color);
+            } else {
+              this._completeBlock();
+            }
+          }
+        }
+
+        // ---- MEDITACIÓN ----
+        else if (s.kind === 'meditation') {
+          const elapsed = (now - s.phaseStart) / 1000;
+          if (s.phase === 'warmup') {
+            const rem = s.prepSec - elapsed;
+            phaseEl.textContent = 'PREPARACIÓN';
+            timerEl.textContent = Utils.fmtTime(Math.ceil(rem));
+            subEl.textContent = 'Cierra los ojos. Suelta la tensión.';
+            orb.style.transform = `scale(${0.7 + 0.04 * Math.sin(elapsed)})`;
+            if (rem <= 0) {
+              s.phase = 'run';
+              s.phaseStart = now;
+              AudioEngine.playBowl(196, 3.5);
+              AudioEngine.vibrate(50);
+            }
+            return;
+          }
+          const rem = s.durationSec - elapsed;
+          if (rem <= 0) {
+            AudioEngine.playBowl(196, 4.0);
+            AudioEngine.vibrate([80, 80, 80]);
+            this._completeBlock();
+            return;
+          }
+          // Interval bells
+          if (s.intervalMode === '5' || s.intervalMode === '10') {
+            const step = parseInt(s.intervalMode, 10) * 60;
+            const mark = Math.floor(elapsed / step);
+            if (mark > s.lastBellMark && mark > 0 && rem > 15) {
+              s.lastBellMark = mark;
+              AudioEngine.playBowl(256, 2.6);
+            }
+          } else if (s.intervalMode === 'half') {
+            if (elapsed >= s.durationSec / 2 && s.lastBellMark === 0) {
+              s.lastBellMark = 1;
+              AudioEngine.playBowl(256, 2.6);
+            }
+          }
+          phaseEl.textContent = 'PRESENCIA';
+          timerEl.textContent = this.medShowElapsed ? Utils.fmtTime(Math.floor(elapsed)) : Utils.fmtTime(Math.ceil(rem));
+          subEl.textContent = this.medShowElapsed ? 'Tiempo transcurrido (toca para alternar)' : 'Tiempo restante (toca para alternar)';
+          orb.style.transform = `scale(${0.72 + 0.06 * Math.sin(elapsed * 0.6)})`;
+        }
+      },
+
+      onStageTap() {
+        if (!this.active || this.paused) return;
+        const s = this.state;
+        // Wim Hof eyes-closed full-screen tap to finish retention (with 1.5s anti-bounce lock)
+        if (s.kind === 'wimhof' && s.phase === 'retention') {
+          const elapsed = (Date.now() - s.phaseStart) / 1000;
+          if (elapsed < 1.5) return; // Anti-bounce protection
+          s.retentionsSec.push(Math.round(elapsed));
+          s.phase = 'recovery';
+          s.phaseStart = Date.now();
+          document.getElementById('session-stage').classList.remove('tap-zone');
+          document.getElementById('stage-tap-hint').style.display = 'none';
+          AudioEngine.playBowl(256, 2.2);
+          AudioEngine.vibrate(60);
+        } else if (s.kind === 'meditation' && s.phase === 'run') {
+          this.medShowElapsed = !this.medShowElapsed;
+        }
+      },
+
+      togglePause() {
+        if (!this.active) return;
+        const btn = document.getElementById('btn-pause');
+        if (!this.paused) {
+          this.paused = true;
+          this.pauseStartedAt = Date.now();
+          btn.textContent = 'Reanudar';
+        } else {
+          const delta = Date.now() - this.pauseStartedAt;
+          this.totalPausedMs += delta;
+          if (this.state.phaseStart) this.state.phaseStart += delta;
+          if (this.state.blockStart) this.state.blockStart += delta;
+          this.paused = false;
+          btn.textContent = 'Pausar';
+        }
+      },
+
+      skipPhase() {
+        if (!this.active) return;
+        const now = Date.now();
+        const s = this.state;
+        if (s.kind === 'wimhof') {
+          if (s.phase === 'warmup') { s.phase = 'breath'; s.phaseStart = now; }
+          else if (s.phase === 'breath') {
+            s.phase = 'retention'; s.phaseStart = now; s.lastMilestoneIdx = 0;
+            document.getElementById('session-stage').classList.add('tap-zone');
+            document.getElementById('stage-tap-hint').style.display = 'inline-block';
+            AudioEngine.playBowl(216, 2.4);
+          } else if (s.phase === 'retention') {
+            s.retentionsSec.push(Math.round((now - s.phaseStart) / 1000));
+            s.phase = 'recovery'; s.phaseStart = now;
+            document.getElementById('session-stage').classList.remove('tap-zone');
+            document.getElementById('stage-tap-hint').style.display = 'none';
+          } else if (s.phase === 'recovery') {
+            if (s.round < s.totalRounds) { s.round++; s.phase = 'breath'; s.phaseStart = now; }
+            else this._completeBlock();
+          }
+        } else if (s.kind === 'thermal') {
+          const item = s.timeline[s.tIdx];
+          const elapsed = Math.round((now - s.phaseStart) / 1000);
+          if (item.mode === 'cold') s.coldSecDone += elapsed;
+          if (item.mode === 'heat') s.heatSecDone += elapsed;
+          if (s.tIdx + 1 < s.timeline.length) {
+            s.tIdx++; s.phaseStart = now; s.warned10 = false;
+            this._setAccent(s.timeline[s.tIdx].color);
+            AudioEngine.playBowl(216, 2.0);
+          } else this._completeBlock();
+        } else {
+          this._completeBlock();
+        }
+      },
+
+      _extractCurrentMetrics() {
+        const b = this.blocks[this.blockIdx];
+        const s = this.state;
+        if (s.kind === 'wimhof') {
+          const rets = s.retentionsSec;
+          const maxR = rets.length ? Math.max(...rets) : 0;
+          const avgR = rets.length ? Math.round(rets.reduce((a, x) => a + x, 0) / rets.length) : 0;
+          return {
+            type: 'wimhof',
+            metrics: { rounds: rets.length, breathsPerRound: b.breaths, pace: b.pace, retentionsSec: rets, maxRetentionSec: maxR, avgRetentionSec: avgR }
+          };
+        }
+        if (s.kind === 'pacer') {
+          return { type: 'pacer', metrics: { preset: b.name, cycles: s.cycles } };
+        }
+        if (s.kind === 'thermal') {
+          const item = s.timeline[s.tIdx];
+          let cold = s.coldSecDone, heat = s.heatSecDone;
+          const el = Math.round((Date.now() - s.phaseStart) / 1000);
+          if (item && item.mode === 'cold') cold += el;
+          if (item && item.mode === 'heat') heat += el;
+          return {
+            type: 'thermal',
+            metrics: { mode: b.mode, cycles: b.cycles || 1, coldTempC: b.coldTemp, heatTempC: b.heatTemp, coldSec: Math.round(cold), heatSec: Math.round(heat) }
+          };
+        }
+        return { type: 'meditation', metrics: { targetMin: b.durationMin } };
+      },
+
+      _completeBlock() {
+        this.collectedMetrics.push(this._extractCurrentMetrics());
+        if (this.blockIdx + 1 < this.blocks.length) {
+          this.blockIdx++;
+          AudioEngine.playBowl(196, 3.5);
+          AudioEngine.vibrate([60, 60, 60]);
+          this._initBlock(this.blockIdx);
+        } else {
+          this._finishSession(true);
+        }
+      },
+
+      async requestExit() {
+        const wasPaused = this.paused;
+        if (!wasPaused) this.togglePause();
+        const ok = await Utils.confirm('¿Salir sin guardar?', 'Se descartará el progreso actual de esta sesión.', 'Salir sin guardar', 'btn-danger');
+        if (ok) {
+          this._teardown();
+        } else if (!wasPaused) {
+          this.togglePause();
+        }
+      },
+
+      async requestFinishEarly() {
+        const wasPaused = this.paused;
+        if (!wasPaused) this.togglePause();
+        const ok = await Utils.confirm('Finalizar y guardar', 'Se guardará el progreso realizado hasta este momento en tu Bitácora.', 'Guardar sesión', 'btn-primary');
+        if (ok) {
+          this.collectedMetrics.push(this._extractCurrentMetrics());
+          this._finishSession(false);
+        } else if (!wasPaused) {
+          this.togglePause();
+        }
+      },
+
+      _finishSession(completedFull) {
+        const durationSec = Math.max(1, Math.round((Date.now() - this.sessionStartMs - this.totalPausedMs) / 1000));
+        const primary = this.collectedMetrics[0] || { type: 'meditation', metrics: {} };
+
+        const sessionObj = {
+          date: Utils.localDateStr(),
+          startedAt: this.startedAtISO,
+          type: this.isRitual ? 'ritual' : primary.type,
+          durationSec,
+          metrics: this.isRitual ? { ritualName: this.ritualName, steps: this.collectedMetrics } : primary.metrics,
+          audio: {
+            cues: AudioEngine.settings.cues,
+            binaural: AudioEngine.settings.binaural,
+            ambient: AudioEngine.settings.ambient,
+            haptics: AudioEngine.settings.haptics
+          },
+          tags: [],
+          note: ''
+        };
+
+        const saved = Store.addSession(sessionObj);
+        this._teardown();
+        UI.openPostSessionModal(saved);
+        UI.renderBitacora();
+      },
+
+      _teardown() {
+        this.active = false;
+        cancelAnimationFrame(this.rafId);
+        AudioEngine.stopBackground();
+        WakeLock.release();
+        document.getElementById('session-overlay').classList.remove('active');
+        this._setAccent('cyan');
+      }
+    };
+
+    /* ==========================================================================
+       6. UI CONTROLLER (PRACTICE, RITUALS, SOUND, BITÁCORA)
+       ========================================================================== */
+    const QUICK_TAGS = ['mañana', 'noche', 'ayuno', 'pre-frío', 'post-sauna', 'estrés', 'enfoque'];
+
+    const BUILTIN_PACERS = [
+      { id: 'box', name: 'Box (4-4-4-4)', pattern: [{ label: 'INHALA', sec: 4, dir: 'in' }, { label: 'RETIENE', sec: 4, dir: 'holdIn' }, { label: 'EXHALA', sec: 4, dir: 'out' }, { label: 'PAUSA', sec: 4, dir: 'holdOut' }] },
+      { id: '478', name: 'Calma 4-7-8', pattern: [{ label: 'INHALA', sec: 4, dir: 'in' }, { label: 'RETIENE', sec: 7, dir: 'holdIn' }, { label: 'EXHALA', sec: 8, dir: 'out' }] },
+      { id: 'coherencia', name: 'Coherencia (5.5-5.5)', pattern: [{ label: 'INHALA', sec: 5.5, dir: 'in' }, { label: 'EXHALA', sec: 5.5, dir: 'out' }] },
+      { id: 'suspiro', name: 'Suspiro Fisiológico', pattern: [{ label: 'INHALA 1', sec: 2.5, dir: 'in' }, { label: 'INHALA 2', sec: 1.2, dir: 'in2' }, { label: 'EXHALA LARGO', sec: 6.5, dir: 'out' }, { label: 'PAUSA', sec: 0.5, dir: 'holdOut' }] }
+    ];
+
+    const BUILTIN_RITUALS = [
+      {
+        id: 'r_despertar',
+        name: 'Despertar Kairéon',
+        desc: '3 rondas Wim Hof (30 resp, Media) → 10 min Meditación (sugiere Theta 6Hz)',
+        suggestBinaural: 'theta_6hz',
+        steps: [
+          { type: 'wimhof', rounds: 3, breaths: 30, pace: 'media', recoverySec: 15, milestoneSec: 30 },
+          { type: 'meditation', durationMin: 10, prepSec: 5, interval: 'none' }
+        ]
+      },
+      {
+        id: 'r_contraste',
+        name: 'Protocolo Contraste y Calma',
+        desc: 'Contraste Térmico (2 ciclos: 3m Frío 10°C / 15m Calor 65°C, trans 1m) → 5 min Coherencia (Alpha 10Hz)',
+        suggestBinaural: 'alpha_10hz',
+        steps: [
+          { type: 'thermal', mode: 'contraste', cycles: 2, order: 'cold_first', coldMin: 3, coldTemp: 10, heatMin: 15, heatTemp: 65, transMin: 1, prepSec: 15 },
+          { type: 'pacer', name: 'Coherencia Cardíaca', durationMin: 5, pattern: BUILTIN_PACERS[2].pattern }
+        ]
+      },
+      {
+        id: 'r_nocturno',
+        name: 'Descenso Nocturno',
+        desc: '4 min Respiración 4-7-8 → 10 min Meditación (sugiere Delta 2Hz)',
+        suggestBinaural: 'delta_2hz',
+        steps: [
+          { type: 'pacer', name: 'Calma 4-7-8', durationMin: 4, pattern: BUILTIN_PACERS[1].pattern },
+          { type: 'meditation', durationMin: 10, prepSec: 5, interval: 'none' }
+        ]
+      }
+    ];
+
+    const UI = {
+      cfg: {
+        whRounds: 3, whBreaths: 30, whPace: 'media', whRecovery: 15, whMilestone: 30,
+        pacerId: 'box', pacerDur: 5,
+        cp: { in: 4, holdIn: 4, out: 4, holdOut: 4 },
+        thMode: 'contraste', thCycles: 2, thOrder: 'cold_first', thTrans: 1, thColdMin: 3, thColdTemp: 10, thHeatMin: 15, thHeatTemp: 65, thPrep: 15,
+        medMin: 10, medPrep: 10
+      },
+      builderSteps: [],
+      logPeriod: 'day',
+      testingAudio: false,
+      lastSavedId: null,
+      editingId: null,
+
+      init() {
+        // Bottom Nav
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.onclick = () => {
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+            if (btn.dataset.tab === 'bitacora') this.renderBitacora();
+          };
+        });
+
+        // Practice Sub-tabs
+        document.querySelectorAll('#practice-seg .seg-btn').forEach(btn => {
+          btn.onclick = () => {
+            document.querySelectorAll('#practice-seg .seg-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`sub-${btn.dataset.sub}`).classList.add('active');
+          };
+        });
+
+        // Wim Hof Chips
+        this._bindChips('#wh-pace-chips', 'pace', v => this.cfg.whPace = v);
+        this._bindChips('#wh-milestone-chips', 'ms', v => this.cfg.whMilestone = Number(v));
+
+        // Pacer Duration
+        this._bindChips('#pacer-dur-chips', 'dur', v => this.cfg.pacerDur = Number(v));
+        this.renderPacerPresets();
+
+        // Thermal Mode & Chips
+        document.querySelectorAll('#thermal-mode-seg .seg-btn').forEach(btn => {
+          btn.onclick = () => {
+            document.querySelectorAll('#thermal-mode-seg .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            this.cfg.thMode = btn.dataset.tmode;
+            this.updateThermalVisibility();
+          };
+        });
+        this._bindChips('#th-order-chips', 'order', v => this.cfg.thOrder = v);
+        this._bindChips('#th-prep-chips', 'prep', v => this.cfg.thPrep = Number(v));
+        this.updateThermalVisibility();
+
+        // Meditation Chips
+        this._bindChips('#med-dur-chips', 'mdur', v => {
+          this.cfg.medMin = Number(v);
+          document.getElementById('val-medMin').textContent = `${this.cfg.medMin}m`;
+        });
+        this._bindChips('#med-prep-chips', 'mprep', v => this.cfg.medPrep = Number(v));
+
+        // Sound Chips
+        this._bindChips('#binaural-chips', 'bin', v => {
+          AudioEngine.settings.binaural = v;
+          this.syncAudioSettings();
+        });
+        this._bindChips('#ambient-chips', 'amb', v => {
+          AudioEngine.settings.ambient = v;
+          this.syncAudioSettings();
+        });
+        this.renderAudioTab();
+
+        // Log Period
+        document.querySelectorAll('#log-period-seg .seg-btn').forEach(btn => {
+          btn.onclick = () => {
+            document.querySelectorAll('#log-period-seg .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            this.logPeriod = btn.dataset.period;
+            this.renderBitacora();
+          };
+        });
+
+        this.renderRituals();
+        this.renderBitacora();
+      },
+
+      _bindChips(selector, dataKey, cb) {
+        const container = document.querySelector(selector);
+        container.querySelectorAll('.chip').forEach(ch => {
+          ch.onclick = () => {
+            container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            ch.classList.add('active');
+            cb(ch.dataset[dataKey]);
+          };
+        });
+      },
+
+      step(key, delta, min, max) {
+        let val = Number((this.cfg[key] + delta).toFixed(1));
+        val = Math.max(min, Math.min(max, val));
+        this.cfg[key] = val;
+        const el = document.getElementById(`val-${key}`);
+        if (!el) return;
+        if (key === 'whRecovery') el.textContent = `${val}s`;
+        else if (key === 'thTrans' || key === 'thColdMin') el.textContent = `${val.toFixed(1)}m`;
+        else if (key === 'thHeatMin' || key === 'medMin') el.textContent = `${val}m`;
+        else if (key === 'thColdTemp' || key === 'thHeatTemp') el.textContent = `${val}°C`;
+        else el.textContent = val;
+      },
+
+      stepCustomPacer(field, delta) {
+        let v = Number((this.cfg.cp[field] + delta).toFixed(1));
+        v = Math.max(0, Math.min(20, v));
+        this.cfg.cp[field] = v;
+        document.getElementById(`val-cp-${field}`).textContent = v.toFixed(1);
+      },
+
+      renderPacerPresets() {
+        const box = document.getElementById('pacer-presets');
+        const custom = Store.getCustomPacers();
+        const all = [...BUILTIN_PACERS, ...custom, { id: 'custom', name: '+ Personalizado' }];
+        box.innerHTML = all.map(p => `
+          <button class="chip ${this.cfg.pacerId === p.id ? 'active' : ''}" onclick="UI.selectPacer('${p.id}')">${p.name}</button>
+        `).join('');
+        document.getElementById('pacer-custom-editor').style.display = this.cfg.pacerId === 'custom' ? 'block' : 'none';
+      },
+
+      selectPacer(id) {
+        this.cfg.pacerId = id;
+        this.renderPacerPresets();
+      },
+
+      saveCustomPacer() {
+        const name = document.getElementById('cp-name').value.trim();
+        if (!name) return Utils.toast('Escribe un nombre para el preset');
+        const { in: i, holdIn, out, holdOut } = this.cfg.cp;
+        const pattern = [];
+        if (i > 0) pattern.push({ label: 'INHALA', sec: i, dir: 'in' });
+        if (holdIn > 0) pattern.push({ label: 'RETIENE', sec: holdIn, dir: 'holdIn' });
+        if (out > 0) pattern.push({ label: 'EXHALA', sec: out, dir: 'out' });
+        if (holdOut > 0) pattern.push({ label: 'PAUSA', sec: holdOut, dir: 'holdOut' });
+        if (!pattern.length) return Utils.toast('Agrega al menos una fase');
+        const list = Store.getCustomPacers();
+        const item = { id: Utils.uid(), name, pattern };
+        list.push(item);
+        Store.saveCustomPacers(list);
+        document.getElementById('cp-name').value = '';
+        this.cfg.pacerId = item.id;
+        this.renderPacerPresets();
+        Utils.toast('Preset guardado');
+      },
+
+      updateThermalVisibility() {
+        const m = this.cfg.thMode;
+        document.getElementById('thermal-contrast-opts').style.display = m === 'contraste' ? 'block' : 'none';
+        document.getElementById('thermal-cold-opts').style.display = (m === 'contraste' || m === 'frio') ? 'block' : 'none';
+        document.getElementById('thermal-heat-opts').style.display = (m === 'contraste' || m === 'calor') ? 'block' : 'none';
+      },
+
+      // ---- START MODULES ----
+      startWimHof() {
+        SessionRunner.startSingle({
+          type: 'wimhof',
+          rounds: this.cfg.whRounds,
+          breaths: this.cfg.whBreaths,
+          pace: this.cfg.whPace,
+          recoverySec: this.cfg.whRecovery,
+          milestoneSec: this.cfg.whMilestone
+        });
+      },
+
+      startPacer() {
+        const all = [...BUILTIN_PACERS, ...Store.getCustomPacers()];
+        let chosen = all.find(p => p.id === this.cfg.pacerId);
+        if (!chosen) {
+          const { in: i, holdIn, out, holdOut } = this.cfg.cp;
+          const pattern = [];
+          if (i > 0) pattern.push({ label: 'INHALA', sec: i, dir: 'in' });
+          if (holdIn > 0) pattern.push({ label: 'RETIENE', sec: holdIn, dir: 'holdIn' });
+          if (out > 0) pattern.push({ label: 'EXHALA', sec: out, dir: 'out' });
+          if (holdOut > 0) pattern.push({ label: 'PAUSA', sec: holdOut, dir: 'holdOut' });
+          chosen = { name: 'Personalizado', pattern };
+        }
+        SessionRunner.startSingle({
+          type: 'pacer',
+          name: chosen.name,
+          durationMin: this.cfg.pacerDur,
+          pattern: chosen.pattern
+        });
+      },
+
+      startThermal() {
+        SessionRunner.startSingle({
+          type: 'thermal',
+          mode: this.cfg.thMode,
+          cycles: this.cfg.thCycles,
+          order: this.cfg.thOrder,
+          transMin: this.cfg.thTrans,
+          coldMin: this.cfg.thColdMin,
+          coldTemp: this.cfg.thColdTemp,
+          heatMin: this.cfg.thHeatMin,
+          heatTemp: this.cfg.thHeatTemp,
+          prepSec: this.cfg.thPrep
+        });
+      },
+
+      startMeditation() {
+        SessionRunner.startSingle({
+          type: 'meditation',
+          durationMin: this.cfg.medMin,
+          prepSec: this.cfg.medPrep,
+          interval: document.getElementById('med-interval').value
+        });
+      },
+
+      // ---- RITUALS ----
+      renderRituals() {
+        const custom = Store.getCustomRituals();
+        const all = [...BUILTIN_RITUALS, ...custom];
+        document.getElementById('rituals-list').innerHTML = all.map(r => {
+          const isCustom = !BUILTIN_RITUALS.some(b => b.id === r.id);
+          return `
+            <div class="card">
+              <div class="card-title">
+                ${r.name}
+                ${isCustom ? `<button class="btn btn-danger btn-sm" onclick="UI.deleteRitual('${r.id}')">Eliminar</button>` : ''}
+              </div>
+              <div class="card-sub">${r.desc}</div>
+              <button class="btn btn-primary" style="padding:11px;" onclick="UI.launchRitual('${r.id}')">Iniciar Ritual</button>
+            </div>
+          `;
+        }).join('');
+      },
+
+      launchRitual(id) {
+        const all = [...BUILTIN_RITUALS, ...Store.getCustomRituals()];
+        const r = all.find(x => x.id === id);
+        if (r) SessionRunner.startRitual(r);
+      },
+
+      addBuilderStep() {
+        const val = document.getElementById('rb-step-type').value;
+        const map = {
+          wimhof: { label: 'Wim Hof (3r · 30 resp)', step: { type: 'wimhof', rounds: 3, breaths: 30, pace: 'media', recoverySec: 15, milestoneSec: 30 } },
+          pacer_coherencia: { label: 'Coherencia Cardíaca (5m)', step: { type: 'pacer', name: 'Coherencia', durationMin: 5, pattern: BUILTIN_PACERS[2].pattern } },
+          pacer_478: { label: 'Calma 4-7-8 (4m)', step: { type: 'pacer', name: 'Calma 4-7-8', durationMin: 4, pattern: BUILTIN_PACERS[1].pattern } },
+          pacer_box: { label: 'Box Breathing (5m)', step: { type: 'pacer', name: 'Box Breathing', durationMin: 5, pattern: BUILTIN_PACERS[0].pattern } },
+          thermal_contrast: { label: 'Contraste Térmico (2 ciclos)', step: { type: 'thermal', mode: 'contraste', cycles: 2, order: 'cold_first', coldMin: 3, coldTemp: 10, heatMin: 15, heatTemp: 65, transMin: 1, prepSec: 15 } },
+          meditation_10: { label: 'Meditación (10m)', step: { type: 'meditation', durationMin: 10, prepSec: 5, interval: 'none' } },
+          meditation_15: { label: 'Meditación (15m)', step: { type: 'meditation', durationMin: 15, prepSec: 5, interval: 'none' } }
+        };
+        this.builderSteps.push(map[val]);
+        this.renderBuilderPreview();
+      },
+
+      renderBuilderPreview() {
+        document.getElementById('rb-steps-preview').innerHTML = this.builderSteps.map((s, i) => `
+          <div class="ritual-step-pill">
+            <span>${i + 1}. ${s.label}</span>
+            <button class="btn btn-ghost btn-sm" style="padding:3px 8px;" onclick="UI.builderSteps.splice(${i},1); UI.renderBuilderPreview()">✕</button>
+          </div>
+        `).join('');
+      },
+
+      saveCustomRitual() {
+        const name = document.getElementById('rb-name').value.trim();
+        if (!name || this.builderSteps.length === 0) return Utils.toast('Asigna un nombre y al menos 1 paso');
+        const list = Store.getCustomRituals();
+        list.push({
+          id: Utils.uid(),
+          name,
+          desc: this.builderSteps.map(s => s.label).join(' → '),
+          steps: this.builderSteps.map(s => s.step)
+        });
+        Store.saveCustomRituals(list);
+        this.builderSteps = [];
+        document.getElementById('rb-name').value = '';
+        this.renderBuilderPreview();
+        this.renderRituals();
+        Utils.toast('Ritual guardado');
+      },
+
+      deleteRitual(id) {
+        Store.saveCustomRituals(Store.getCustomRituals().filter(r => r.id !== id));
+        this.renderRituals();
+        Utils.toast('Ritual eliminado');
+      },
+
+      // ---- SOUND & MIXER ----
+      renderAudioTab() {
+        const a = AudioEngine.settings;
+        document.getElementById('aud-cues').checked = a.cues;
+        document.getElementById('vol-cues').value = a.cuesVol;
+        document.getElementById('aud-breath').checked = a.breath;
+        document.getElementById('vol-breath').value = a.breathVol;
+        document.getElementById('aud-haptics').checked = a.haptics;
+        document.getElementById('vol-binaural').value = a.binauralVol;
+        document.getElementById('vol-ambient').value = a.ambientVol;
+
+        document.querySelectorAll('#binaural-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.bin === a.binaural));
+        document.querySelectorAll('#ambient-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.amb === a.ambient));
+      },
+
+      syncAudioSettings() {
+        AudioEngine.settings.cues = document.getElementById('aud-cues').checked;
+        AudioEngine.settings.cuesVol = parseFloat(document.getElementById('vol-cues').value);
+        AudioEngine.settings.breath = document.getElementById('aud-breath').checked;
+        AudioEngine.settings.breathVol = parseFloat(document.getElementById('vol-breath').value);
+        AudioEngine.settings.haptics = document.getElementById('aud-haptics').checked;
+        AudioEngine.settings.binauralVol = parseFloat(document.getElementById('vol-binaural').value);
+        AudioEngine.settings.ambientVol = parseFloat(document.getElementById('vol-ambient').value);
+        Store.saveAudioSettings(AudioEngine.settings);
+        AudioEngine.updateLive();
+      },
+
+      toggleTestAudio() {
+        const btn = document.getElementById('btn-test-audio');
+        if (!this.testingAudio) {
+          this.testingAudio = true;
+          btn.textContent = 'Detener Prueba';
+          AudioEngine.ensureCtx();
+          AudioEngine.playBowl(216, 2.5);
+          AudioEngine.startBackground();
+        } else {
+          this.testingAudio = false;
+          btn.textContent = 'Probar Audio';
+          AudioEngine.stopBackground();
+        }
+      },
+
+      openMixer() {
+        const a = AudioEngine.settings;
+        document.getElementById('mx-cues').checked = a.cues;
+        document.getElementById('mx-breath').checked = a.breath;
+        document.getElementById('mx-binaural').value = a.binaural;
+        document.getElementById('mx-ambient').value = a.ambient;
+        document.getElementById('mx-haptics').checked = a.haptics;
+        document.getElementById('mixer-modal').classList.add('active');
+      },
+
+      syncFromMixer() {
+        AudioEngine.settings.cues = document.getElementById('mx-cues').checked;
+        AudioEngine.settings.breath = document.getElementById('mx-breath').checked;
+        AudioEngine.settings.binaural = document.getElementById('mx-binaural').value;
+        AudioEngine.settings.ambient = document.getElementById('mx-ambient').value;
+        AudioEngine.settings.haptics = document.getElementById('mx-haptics').checked;
+        Store.saveAudioSettings(AudioEngine.settings);
+        AudioEngine.updateLive();
+        this.renderAudioTab();
+      },
+
+      closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+      },
+
+      // ---- POST-SESSION & EDIT MODALS ----
+      openPostSessionModal(session) {
+        this.lastSavedId = session.id;
+        const m = document.getElementById('post-session-metrics');
+        m.innerHTML = this._describeSession(session);
+        const tagBox = document.getElementById('post-tags');
+        tagBox.innerHTML = QUICK_TAGS.map(t => `<button class="chip" onclick="this.classList.toggle('active')">${t}</button>`).join('');
+        document.getElementById('post-note').value = '';
+        document.getElementById('post-session-modal').classList.add('active');
+      },
+
+      savePostSessionMeta() {
+        const tags = Array.from(document.querySelectorAll('#post-tags .chip.active')).map(c => c.textContent);
+        const note = document.getElementById('post-note').value.trim();
+        if (this.lastSavedId) {
+          Store.updateSession(this.lastSavedId, { tags, note });
+        }
+        this.closeModal('post-session-modal');
+        this.renderBitacora();
+      },
+
+      openEditSession(id) {
+        const s = Store.getSessions().find(x => x.id === id);
+        if (!s) return;
+        this.editingId = id;
+        const tagBox = document.getElementById('edit-tags');
+        tagBox.innerHTML = QUICK_TAGS.map(t => `<button class="chip ${(s.tags || []).includes(t) ? 'active' : ''}" onclick="this.classList.toggle('active')">${t}</button>`).join('');
+        document.getElementById('edit-note').value = s.note || '';
+        document.getElementById('edit-session-modal').classList.add('active');
+      },
+
+      saveEditSession() {
+        const tags = Array.from(document.querySelectorAll('#edit-tags .chip.active')).map(c => c.textContent);
+        const note = document.getElementById('edit-note').value.trim();
+        Store.updateSession(this.editingId, { tags, note });
+        this.closeModal('edit-session-modal');
+        this.renderBitacora();
+        Utils.toast('Sesión actualizada');
+      },
+
+      async deleteSession(id) {
+        const ok = await Utils.confirm('Eliminar sesión', 'Esta acción eliminará el registro de tu Bitácora.', 'Eliminar', 'btn-danger');
+        if (ok) {
+          Store.deleteSession(id);
+          this.renderBitacora();
+          Utils.toast('Sesión eliminada');
+        }
+      },
+
+      // ---- BITÁCORA & TELEMETRY ----
+      _filterSessions(period) {
+        const all = Store.getSessions();
+        const today = Utils.localDateStr();
+        if (period === 'day') return all.filter(s => s.date === today);
+        // Last 7 days local
+        const cut = new Date();
+        cut.setDate(cut.getDate() - 6);
+        const cutStr = Utils.localDateStr(cut);
+        return all.filter(s => s.date >= cutStr);
+      },
+
+      _describeSession(s) {
+        const dur = Utils.fmtTime(s.durationSec);
+        if (s.type === 'wimhof') {
+          const rets = (s.metrics.retentionsSec || []).map((r, i) => `R${i + 1}: ${Utils.fmtTime(r)}`).join(' · ');
+          return `Duración ${dur} · Máx: <strong>${Utils.fmtTime(s.metrics.maxRetentionSec || 0)}</strong> · Prom: ${Utils.fmtTime(s.metrics.avgRetentionSec || 0)}<br>${rets || 'Sin retenciones'}`;
+        }
+        if (s.type === 'pacer') return `${s.metrics.preset || 'Pacer'} · ${dur} · ${s.metrics.cycles || 0} ciclos`;
+        if (s.type === 'thermal') {
+          const parts = [];
+          if (s.metrics.coldSec) parts.push(`Frío ${Utils.fmtTime(s.metrics.coldSec)} (${s.metrics.coldTempC}°C)`);
+          if (s.metrics.heatSec) parts.push(`Calor ${Utils.fmtTime(s.metrics.heatSec)} (${s.metrics.heatTempC}°C)`);
+          return `${(s.metrics.mode || '').toUpperCase()} · ${parts.join(' + ') || dur}`;
+        }
+        if (s.type === 'ritual') return `Ritual: <strong>${s.metrics.ritualName}</strong> · ${dur} (${(s.metrics.steps || []).length} bloques)`;
+        return `Meditación · ${dur}`;
+      },
+
+      renderBitacora() {
+        const list = this._filterSessions(this.logPeriod);
+        const all = Store.getSessions();
+
+        // KPIs
+        const totalSec = list.reduce((a, s) => a + (s.durationSec || 0), 0);
+        let prWh = 0;
+        all.forEach(s => {
+          if (s.type === 'wimhof' && s.metrics.maxRetentionSec > prWh) prWh = s.metrics.maxRetentionSec;
+          if (s.type === 'ritual' && s.metrics.steps) {
+            s.metrics.steps.forEach(st => { if (st.type === 'wimhof' && st.metrics.maxRetentionSec > prWh) prWh = st.metrics.maxRetentionSec; });
+          }
+        });
+        let coldSec = 0, heatSec = 0;
+        list.forEach(s => {
+          if (s.type === 'thermal') { coldSec += s.metrics.coldSec || 0; heatSec += s.metrics.heatSec || 0; }
+          if (s.type === 'ritual' && s.metrics.steps) {
+            s.metrics.steps.forEach(st => { if (st.type === 'thermal') { coldSec += st.metrics.coldSec || 0; heatSec += st.metrics.heatSec || 0; } });
+          }
+        });
+
+        document.getElementById('kpi-grid').innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">Tiempo Total</div><div class="kpi-val text-cyan">${Utils.fmtMin(totalSec)}</div><div class="kpi-sub">${this.logPeriod === 'day' ? 'Hoy' : 'Últimos 7 días'}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Sesiones</div><div class="kpi-val">${list.length}</div><div class="kpi-sub">Registradas</div></div>
+          <div class="kpi-card"><div class="kpi-label">Récord Wim Hof</div><div class="kpi-val text-cyan">${prWh ? Utils.fmtTime(prWh) : '--:--'}</div><div class="kpi-sub">Histórico (PR)</div></div>
+          <div class="kpi-card"><div class="kpi-label">Térmica</div><div class="kpi-val text-amber">${Utils.fmtMin(coldSec)} / ${Utils.fmtMin(heatSec)}</div><div class="kpi-sub">Frío / Calor</div></div>
+        `;
+
+        // Wim Hof Chart (last 7 WH sessions)
+        const whSessions = all.filter(s => s.type === 'wimhof' && s.metrics.maxRetentionSec > 0).slice(0, 7).reverse();
+        const chartCard = document.getElementById('wh-chart-card');
+        if (whSessions.length > 0) {
+          chartCard.style.display = 'block';
+          const peak = Math.max(...whSessions.map(s => s.metrics.maxRetentionSec), 60);
+          document.getElementById('wh-bar-chart').innerHTML = whSessions.map(s => {
+            const hMax = Math.round((s.metrics.maxRetentionSec / peak) * 100);
+            const hAvg = Math.round(((s.metrics.avgRetentionSec || 0) / peak) * 100);
+            return `
+              <div class="bar-col">
+                <span class="bar-lbl">${Utils.fmtTime(s.metrics.maxRetentionSec)}</span>
+                <div class="bar-track">
+                  <div class="bar-fill-max" style="height:${hMax}%"></div>
+                  <div class="bar-fill-avg" style="height:${hAvg}%"></div>
+                </div>
+                <span class="bar-lbl">${s.date.slice(5)}</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          chartCard.style.display = 'none';
+        }
+
+        // Session List
+        const logEl = document.getElementById('log-list');
+        if (!list.length) {
+          logEl.innerHTML = `<div class="card card-sub" style="text-align:center;">Sin sesiones en este período.</div>`;
+          return;
+        }
+        const typeColor = { wimhof: 'text-cyan', pacer: 'text-cyan', thermal: 'text-amber', meditation: 'text-indigo', ritual: 'text-emerald' };
+        logEl.innerHTML = list.map(s => `
+          <div class="log-item">
+            <div class="log-head">
+              <span class="log-type ${typeColor[s.type] || 'text-cyan'}">${s.type.toUpperCase()}</span>
+              <span class="log-time">${s.date} · ${(s.startedAt || '').slice(11, 16)}</span>
+            </div>
+            <div class="log-metrics">${this._describeSession(s)}</div>
+            ${s.note ? `<div class="row-hint" style="margin-top:4px;">"${s.note}"</div>` : ''}
+            ${(s.tags && s.tags.length) ? `<div class="log-tags">${s.tags.map(t => `<span class="tag-pill">#${t}</span>`).join('')}</div>` : ''}
+            <div class="log-actions">
+              <button class="btn btn-ghost btn-sm" onclick="UI.openEditSession('${s.id}')">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="UI.deleteSession('${s.id}')">Eliminar</button>
+            </div>
+          </div>
+        `).join('');
+      },
+
+      copyTacticalSummary() {
+        const list = this._filterSessions(this.logPeriod);
+        const title = this.logPeriod === 'day' ? `Día (${Utils.localDateStr()})` : 'Últimos 7 días';
+        const totalSec = list.reduce((a, s) => a + (s.durationSec || 0), 0);
+        let lines = [
+          `EX-01 KAIRÉON · PNEUMACORE — Resumen Táctico (${title})`,
+          `Sesiones: ${list.length} | Tiempo total: ${Utils.fmtMin(totalSec)}`,
+          `---`
+        ];
+        list.forEach(s => {
+          const cleanDesc = this._describeSession(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          const tags = s.tags && s.tags.length ? ` [${s.tags.join(', ')}]` : '';
+          lines.push(`• ${s.date} ${(s.startedAt || '').slice(11, 16)} | ${s.type.toUpperCase()} — ${cleanDesc}${tags}`);
+        });
+        Utils.copyText(lines.join('\n'));
+      },
+
+      exportJSON() {
+        const payload = {
+          app: 'KaireonPneumaCore',
+          schema: 'pneumacore.v1',
+          exportedAt: Utils.localISO(),
+          sessions: Store.getSessions()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `pneumacore_backup_${Utils.localDateStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        Utils.toast('Respaldo JSON exportado');
+      },
+
+      importJSON(ev) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!data.sessions || !Array.isArray(data.sessions)) throw new Error('Formato inválido');
+            const current = Store.getSessions();
+            const existingIds = new Set(current.map(s => s.id));
+            const existingHashes = new Set(current.map(s => s.hash));
+            let added = 0, skipped = 0;
+            data.sessions.forEach(s => {
+              const h = s.hash || Utils.makeHash(s);
+              if (existingIds.has(s.id) || existingHashes.has(h)) {
+                skipped++;
+              } else {
+                s.hash = h;
+                current.push(s);
+                existingIds.add(s.id);
+                existingHashes.add(h);
+                added++;
+              }
+            });
+            current.sort((a, b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
+            Store.saveSessions(current);
+            this.renderBitacora();
+            Utils.toast(`Importación: +${added} nuevas, ${skipped} duplicadas omitidas`);
+          } catch {
+            Utils.toast('Error al leer el archivo JSON');
+          }
+          ev.target.value = '';
+        };
+        reader.readAsText(file);
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => UI.init());
+  </script>
+</body>
+</html>
